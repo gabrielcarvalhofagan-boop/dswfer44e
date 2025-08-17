@@ -90,9 +90,9 @@
     </div>
   </div>
 
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js"></script>
+  <!-- Firebase (Compat v9) -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
 
   <script>
     // Import the functions you need from the SDKs you need
@@ -116,8 +116,9 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
-    // Inicializa Firebase
-    const app = firebase.initializeApp(firebaseConfig);
+   
+
+    firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
 
     function showSignup() {
@@ -152,7 +153,6 @@ const analytics = getAnalytics(app);
         .then(() => {
           document.getElementById('login-message').style.color = 'green';
           document.getElementById('login-message').innerText = 'Login realizado com sucesso!';
-          // Redirecionar ou mostrar conteúdo protegido aqui
         })
         .catch((error) => {
           document.getElementById('login-message').innerText = error.message;

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login com Firebase</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .toggle {
+      text-align: center;
+      margin-top: 15px;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 10px;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Login -->
+    <div id="login-form">
+      <h2>Login</h2>
+      <input type="email" id="login-email" placeholder="E-mail" required>
+      <input type="password" id="login-password" placeholder="Senha" required>
+      <button onclick="login()">Entrar</button>
+      <div class="toggle" onclick="showSignup()">Não tem conta? Cadastre-se</div>
+      <div id="login-message" class="message"></div>
+    </div>
+
+    <!-- Cadastro -->
+    <div id="signup-form" class="hidden">
+      <h2>Criar Conta</h2>
+      <input type="email" id="signup-email" placeholder="E-mail" required>
+      <input type="password" id="signup-password" placeholder="Senha" required>
+      <button onclick="signup()">Cadastrar</button>
+      <div class="toggle" onclick="showLogin()">Já tem conta? Faça login</div>
+      <div id="signup-message" class="message"></div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js"></script>
+
+  <script>
+    // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyChhbHtC9ICISbIgnnJzfMKdyaLTKXelcg",
+  authDomain: "sitesss-af168.firebaseapp.com",
+  projectId: "sitesss-af168",
+  storageBucket: "sitesss-af168.firebasestorage.app",
+  messagingSenderId: "99842246936",
+  appId: "1:99842246936:web:8144f2dd77c27d821c366d",
+  measurementId: "G-E4TNK1L8PK"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+    // Inicializa Firebase
+    const app = firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    function showSignup() {
+      document.getElementById('login-form').classList.add('hidden');
+      document.getElementById('signup-form').classList.remove('hidden');
+    }
+
+    function showLogin() {
+      document.getElementById('signup-form').classList.add('hidden');
+      document.getElementById('login-form').classList.remove('hidden');
+    }
+
+    function signup() {
+      const email = document.getElementById('signup-email').value;
+      const password = document.getElementById('signup-password').value;
+
+      auth.createUserWithEmailAndPassword(email, password)
+        .then(() => {
+          document.getElementById('signup-message').style.color = 'green';
+          document.getElementById('signup-message').innerText = 'Conta criada com sucesso!';
+        })
+        .catch((error) => {
+          document.getElementById('signup-message').innerText = error.message;
+        });
+    }
+
+    function login() {
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+
+      auth.signInWithEmailAndPassword(email, password)
+        .then(() => {
+          document.getElementById('login-message').style.color = 'green';
+          document.getElementById('login-message').innerText = 'Login realizado com sucesso!';
+          // Redirecionar ou mostrar conteúdo protegido aqui
+        })
+        .catch((error) => {
+          document.getElementById('login-message').innerText = error.message;
+        });
+    }
+  </script>
+</body>
+</html>
